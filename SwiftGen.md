@@ -57,3 +57,20 @@ fonts:
     output: Fonts+Generated.swift
 ```
 > 프로젝트 초기에 추가되는 `assets.xcassets` 파일의 경우엔 처음에 지우고 실행했으나 AppIcon, AccentColor등 필수적으로 필요한 요소가 들어있어 다시 생성해주었다.
+
+## Localizable 추가 관련 (220130)
+앱에서 UI에 사용되는 문자열에 대하여 이후 로컬라이징이나 리터럴을 그대로 넣는게 마음에 걸려 로컬라이징 파일을 생성한 후에 이 문자열들을 관리하려 SwiftGen에 해당 옵션을 추가하기로 했다.
+
+먼저 로컬라이징 파일을 만들기 위해 Strings 파일을 생성 후 프로젝트에 ko, en 을 사용한다고 체크하였다.(일단은..)
+
+이렇게 했을 때, Localizable.strings가 생성되고 그 하위에 en.lproj, ko.lproj 파일이 생기게 되는데, 실제 Localizable.strings 파일은 존재하지 않고 디렉토리에 en.lproj, ko.lproj 파일만 생성되어 조금 당황하였다.
+
+그래서 .swiftgen 파일에 `Localizable.strings`, `en.lproj, ko.lproj` 이렇게 추가해봤는데 오류가 나서 확인해본 결과 그냥 한 언어에 대해서 생성해주면 추가가 잘 되는 것 같다. 그래서 `en.lproj` 를 .swiftgen에 추가해 주었다.
+```
+strings:
+  inputs:
+    - Localization/en.lproj
+  outputs:
+    templateName: structured-swift5
+    output: Localizable+Generated.swift
+```
