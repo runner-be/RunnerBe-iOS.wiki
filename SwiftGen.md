@@ -74,3 +74,39 @@ strings:
     templateName: structured-swift5
     output: Localizable+Generated.swift
 ```
+
+잘 동작하는지 확인해보기 위해 "Hello" 를 Key로 하여 en, kr에 대한 문자열을 추가한 후 확인해보았다.
+```
+// en.lproj
+"Hello" = "Hello";
+
+// kr.lproj
+"Hello" = "안녕";
+```
+
+```swift
+internal enum L10n {
+  /// Hello
+  internal static let hello = L10n.tr("Localizable", "Hello")
+}
+// swiftlint:enable explicit_type_interface function_parameter_count identifier_name line_length
+// swiftlint:enable nesting type_body_length type_name vertical_whitespace_opening_braces
+
+// MARK: - Implementation Details
+
+extension L10n {
+  private static func tr(_ table: String, _ key: String, _ args: CVarArg...) -> String {
+    let format = BundleToken.bundle.localizedString(forKey: key, value: nil, table: table)
+    return String(format: format, locale: Locale.current, arguments: args)
+  }
+}
+```
+
+그냥 쌩으로 로컬라이징 하기 위해선 lproj에 문자열을 추가한 뒤 다음함수를 이용하면 되는데
+```swift
+func localizedString(forKey key: String, 
+               value: String?, 
+               table tableName: String?) -> String
+```
+           
+위 코드에서 `extension L10n` 에서 제대로 호출해주고있는 것으로 보아 swiftgen.yml 파일 내에선 한 언어에 대한 lproj 파일만 input으로 설정해 주어도 되는 것을 알 수 있다.
